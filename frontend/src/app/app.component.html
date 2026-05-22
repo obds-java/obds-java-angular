@@ -25,9 +25,7 @@
         <button class="btn btn-primary" (click)="editingTodo ? saveEdit() : addTodo()" [disabled]="!newTitle.trim()">
           {{ editingTodo ? '✓ Save Changes' : '+ Add Task' }}
         </button>
-        @if (editingTodo) {
-          <button class="btn btn-secondary" (click)="cancelEdit()">✕ Cancel</button>
-        }
+        <button *ngIf="editingTodo" class="btn btn-secondary" (click)="cancelEdit()">✕ Cancel</button>
       </div>
     </div>
   </div>
@@ -38,23 +36,21 @@
     <button class="filter-btn" [class.active]="vm.filter === 'completed'" (click)="setFilter('completed')">Completed ({{ vm.completed.length }})</button>
   </div>
 
-  @if (vm.error) {
-    <div class="error-banner">⚠️ {{ vm.error }}</div>
-  }
+  <div *ngIf="vm.error" class="error-banner">⚠️ {{ vm.error }}</div>
 
-  @if (vm.loading) {
+  <ng-container *ngIf="vm.loading; else notLoading">
     <div class="loading">Loading tasks...</div>
-  } @else if (vm.filtered.length === 0) {
-    <div class="empty-state">
-      @if (vm.todos.length === 0) {
-        <p>No tasks yet. Add your first task above! 🚀</p>
-      } @else {
-        <p>No tasks match the current filter.</p>
-      }
-    </div>
-  } @else {
-    <ul class="todo-list">
-      <li *ngFor="let todo of vm.filtered" class="todo-item" [class.completed]="todo.completed">
+  </ng-container>
+  <ng-template #notLoading>
+    <ng-container *ngIf="vm.filtered.length === 0; else hasTodos">
+      <div class="empty-state">
+        <p *ngIf="vm.todos.length === 0">No tasks yet. Add your first task above! 🚀</p>
+        <p *ngIf="vm.todos.length > 0">No tasks match the current filter.</p>
+      </div>
+    </ng-container>
+    <ng-template #hasTodos>
+      <ul class="todo-list">
+        <li *ngFor="let todo of vm.filtered" class="todo-item" [class.completed]="todo.completed">
           <input
             type="checkbox"
             class="todo-checkbox"
@@ -73,14 +69,13 @@
             <button class="btn btn-delete" (click)="deleteTodo(todo.id!)" title="Delete">🗑️</button>
           </div>
         </li>
-    </ul>
-  }
+      </ul>
+    </ng-template>
+  </ng-template>
 
-  @if (vm.completed.length > 0) {
-    <div class="bulk-actions">
-      <button class="btn btn-danger" (click)="deleteCompleted()">🗑️ Delete All Completed ({{ vm.completed.length }})</button>
-    </div>
-  }
+  <div *ngIf="vm.completed.length > 0" class="bulk-actions">
+    <button class="btn btn-danger" (click)="deleteCompleted()">🗑️ Delete All Completed ({{ vm.completed.length }})</button>
+  </div>
 
   <div class="stats-trigger">
     <button class="btn btn-stats" (click)="showStats$$.next(!vm.showStats)">
@@ -88,9 +83,7 @@
     </button>
   </div>
 
-  @if (vm.showStats) {
-    <app-todo-stats [todos]="vm.todos" />
-  }
+  <app-todo-stats *ngIf="vm.showStats" [todos]="vm.todos"></app-todo-stats>
 
 </div>
 </ng-container>
