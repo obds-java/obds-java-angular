@@ -63,20 +63,12 @@
             (change)="toggleComplete(todo)"
           />
           <span class="todo-title">{{ todo.title }}</span>
-          @switch (todo.priority) {
-            @case ('high') {
-              <span class="priority-badge priority-high">🔴 High</span>
-            }
-            @case ('medium') {
-              <span class="priority-badge priority-medium">🟡 Medium</span>
-            }
-            @case ('low') {
-              <span class="priority-badge priority-low">🟢 Low</span>
-            }
-            @default {
-              <span class="priority-badge priority-none">— None</span>
-            }
-          }
+          <ng-container [ngSwitch]="todo.priority">
+            <span *ngSwitchCase="'high'" class="priority-badge priority-high">🔴 High</span>
+            <span *ngSwitchCase="'medium'" class="priority-badge priority-medium">🟡 Medium</span>
+            <span *ngSwitchCase="'low'" class="priority-badge priority-low">🟢 Low</span>
+            <span *ngSwitchDefault class="priority-badge priority-none">— None</span>
+          </ng-container>
           <div class="todo-actions">
             <button class="btn btn-edit" (click)="startEdit(todo)" title="Edit">✏️</button>
             <button class="btn btn-delete" (click)="deleteTodo(todo.id!)" title="Delete">🗑️</button>
