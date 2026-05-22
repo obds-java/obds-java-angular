@@ -54,8 +54,7 @@
     </div>
   } @else {
     <ul class="todo-list">
-      @for (todo of vm.filtered; track todo.id) {
-        <li class="todo-item" [class.completed]="todo.completed">
+      <li *ngFor="let todo of vm.filtered" class="todo-item" [class.completed]="todo.completed">
           <input
             type="checkbox"
             class="todo-checkbox"
@@ -74,7 +73,6 @@
             <button class="btn btn-delete" (click)="deleteTodo(todo.id!)" title="Delete">🗑️</button>
           </div>
         </li>
-      }
     </ul>
   }
 
