@@ -1,0 +1,39 @@
+<div class="stats-panel">
+  <h3>📊 Task Statistics</h3>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-number">{{ total }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-card active">
+      <span class="stat-number">{{ active }}</span>
+      <span class="stat-label">Active</span>
+    </div>
+    <div class="stat-card done">
+      <span class="stat-number">{{ completed }}</span>
+      <span class="stat-label">Completed</span>
+    </div>
+    <div class="stat-card pct">
+      <span class="stat-number">{{ completionPct }}%</span>
+      <span class="stat-label">Done</span>
+    </div>
+  </div>
+  <div class="priority-breakdown">
+    <h4>By Priority</h4>
+    <div class="priority-row">
+      <span class="priority-badge priority-high">🔴 High</span>
+      <span class="bar-wrap"><span class="bar bar-high" [style.width.%]="pct(highCount)"></span></span>
+      <span class="bar-count">{{ highCount }}</span>
+    </div>
+    <div class="priority-row">
+      <span class="priority-badge priority-medium">🟡 Medium</span>
+      <span class="bar-wrap"><span class="bar bar-medium" [style.width.%]="pct(mediumCount)"></span></span>
+      <span class="bar-count">{{ mediumCount }}</span>
+    </div>
+    <div class="priority-row">
+      <span class="priority-badge priority-low">🟢 Low</span>
+      <span class="bar-wrap"><span class="bar bar-low" [style.width.%]="pct(lowCount)"></span></span>
+      <span class="bar-count">{{ lowCount }}</span>
+    </div>
+  </div>
+</div>
