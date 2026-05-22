@@ -1,3 +1,4 @@
+<ng-container *ngIf="vm$ | async as vm">
 <div class="container">
   <header>
     <h1>📝 Todo App</h1>
@@ -32,20 +33,20 @@
   </div>
 
   <div class="filter-bar">
-    <button class="filter-btn" [class.active]="filter() === 'all'" (click)="setFilter('all')">All ({{ todos().length }})</button>
-    <button class="filter-btn" [class.active]="filter() === 'active'" (click)="setFilter('active')">Active ({{ activeTodos().length }})</button>
-    <button class="filter-btn" [class.active]="filter() === 'completed'" (click)="setFilter('completed')">Completed ({{ completedTodos().length }})</button>
+    <button class="filter-btn" [class.active]="vm.filter === 'all'" (click)="setFilter('all')">All ({{ vm.todos.length }})</button>
+    <button class="filter-btn" [class.active]="vm.filter === 'active'" (click)="setFilter('active')">Active ({{ vm.active.length }})</button>
+    <button class="filter-btn" [class.active]="vm.filter === 'completed'" (click)="setFilter('completed')">Completed ({{ vm.completed.length }})</button>
   </div>
 
-  @if (error()) {
-    <div class="error-banner">⚠️ {{ error() }}</div>
+  @if (vm.error) {
+    <div class="error-banner">⚠️ {{ vm.error }}</div>
   }
 
-  @if (loading()) {
+  @if (vm.loading) {
     <div class="loading">Loading tasks...</div>
-  } @else if (filteredTodos().length === 0) {
+  } @else if (vm.filtered.length === 0) {
     <div class="empty-state">
-      @if (todos().length === 0) {
+      @if (vm.todos.length === 0) {
         <p>No tasks yet. Add your first task above! 🚀</p>
       } @else {
         <p>No tasks match the current filter.</p>
@@ -53,7 +54,7 @@
     </div>
   } @else {
     <ul class="todo-list">
-      @for (todo of filteredTodos(); track todo.id) {
+      @for (todo of vm.filtered; track todo.id) {
         <li class="todo-item" [class.completed]="todo.completed">
           <input
             type="checkbox"
@@ -85,26 +86,21 @@
     </ul>
   }
 
-  @if (completedTodos().length > 0) {
+  @if (vm.completed.length > 0) {
     <div class="bulk-actions">
-      <button class="btn btn-danger" (click)="deleteCompleted()">🗑️ Delete All Completed ({{ completedTodos().length }})</button>
+      <button class="btn btn-danger" (click)="deleteCompleted()">🗑️ Delete All Completed ({{ vm.completed.length }})</button>
     </div>
   }
 
   <div class="stats-trigger">
-    <button class="btn btn-stats" (click)="showStats.set(!showStats())">
-      {{ showStats() ? '🙈 Hide Statistics' : '📊 Show Statistics' }}
+    <button class="btn btn-stats" (click)="showStats$$.next(!vm.showStats)">
+      {{ vm.showStats ? '🙈 Hide Statistics' : '📊 Show Statistics' }}
     </button>
   </div>
 
-  @if (showStats()) {
-    @defer (on immediate) {
-      <app-todo-stats [todos]="todos()" />
-    } @loading (minimum 500ms) {
-      <div class="defer-loading">⏳ Calculating statistics...</div>
-    } @error {
-      <div class="defer-error">❌ Failed to load statistics.</div>
-    }
+  @if (vm.showStats) {
+    <app-todo-stats [todos]="vm.todos" />
   }
 
 </div>
+</ng-container>
