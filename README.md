@@ -59,6 +59,9 @@ This serves the UI at `http://localhost:4200`. The frontend application is confi
 - Open a browser and navigate to `http://localhost:8080/api/todos`. The backend should respond with a list of todos in JSON format.
 - Open `http://localhost:4200` and the app should load and call `GET /api/todos` on the backend.
 
+### Open slides
+The presentation slides are available in the `slides` directory. You can open the slides using the command slidev slides.md --open
+
 ---
 
 ## Troubleshooting

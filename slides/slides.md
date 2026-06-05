@@ -13,9 +13,6 @@ layout: center
 class: pt-28 text-center
 notes: |
   Ablauf & Timing (ca. 180 Minuten)
-  1) 00:00–00:15 — Begrüßung & Setup (15')
-     - Prüfen: Node, npm, Git, IDE geöffnet, Repo geklont / Branch bereit
-     - Hinweis: Falls jemand Probleme hat, kurz melden, wir helfen (pairing)
 
   2) 00:15–00:45 — Einführung & Konzepte: Signals vs RxJS (30')
      - Konzept, Beispiele, computed/effect
@@ -81,7 +78,7 @@ notes: |
 ---
 
 # Angular Modern Features
-## From Classic Patterns to the New Angular
+## From Classic to the New Angular
 
 <div class="pt-12 text-gray-400">
   Andrei Tomas - Java Practice Meeting — June 2026
@@ -94,6 +91,14 @@ Hallo zusammen,
 
   Willkommen zur heutigen Hands-On Angular Session über ein paar Angular‑Features.
 
+- Begrüßung: "Hallo zusammen, wir machen heute einen interaktiven Workshop zu modernen Angular‑Features."
+  - Frage 1: "Wie viele von euch haben bereits mit Angular gearbeitet? Bitte kurz Handzeichen."
+  - Frage 2: "Welche Angular‑Version nutzt ihr zurzeit hauptsächlich?" (schnelle Umfrage, Hands‑Up)
+  - Frage 3; "Welche ist die neueste Angular‑Version, die ihr kennt? Gibt es schon Features, die ihr ausprobiert habt?" (kurze Diskussion)
+  - 
+  - Kontext: Angular entwickelt sich weiter, und mit den neuen Versionen kommen spannende Features, die die Art und Weise, wie wir Angular‑Apps schreiben, verändern können.
+Heute schauen wir uns einige davon an — von neuen Template‑Syntaxen bis zu reaktiven State‑Management‑Optionen.
+  - Ziel: Am Ende sollt ihr ein gutes Verständnis dafür haben, was diese neuen Features sind, wie sie sich von den klassischen Ansätzen unterscheiden, und wann ihr sie in euren Projekten einsetzen könnt.
 -->
 
 ---
@@ -116,55 +121,70 @@ class: pt-20 text-center
 7. 🕵️ Zone.js (default change detection library)
 8.  ⚡ Signals — reactive primitives
 9. 🧩 `@defer` — lazy loading in templates
-10. 🔬 Live Demo — Todo App
-11. 📦 Standalone Components
-12. 🔮 What's next in Angular?
+10. 🔮 What's next in Angular?
 
 </v-clicks>
 
 ---
 layout: section
 class: text-left
-notes: |
-  Kurze Einführung (Skript):
-  - Begrüßung: "Hallo zusammen, danke fürs Kommen. Wir machen heute einen interaktiven Workshop zu modernen Angular‑Features."
-  - Frage 1: "Wie viele von euch haben bereits mit Angular gearbeitet? Bitte kurz Handzeichen."
-  - Frage 2: "Welche Angular‑Version nutzt ihr zurzeit hauptsächlich?" (schnelle Umfrage, Hands‑Up)
-  - Kontext: Angular entwickelt sich weiter — neue Tools wie Signals und @defer können die Arbeit erleichtern.
-  - Hinweis: Wir wollen praxisnah arbeiten, also macht bitte eigene Branches und steckt aktiv mit an.
-  - Übergang: "Ich beginne jetzt mit einem kurzen Überblick, danach machen wir Live‑Snippets und Hands‑On Übungen."
 ---
 
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 24px;">
   <div style="font-size:58px; font-weight:700; margin-bottom:12px;">Introduction</div>
 </div>
 
-<!-- 
-  <div style="font-size:22px; color:rgba(0,0,0,0.7); margin-bottom:20px;">Kurze Umfrage & Setup — Handzeichen</div>
-
-  <ul style="text-align:left; display:inline-block; font-size:22px; line-height:1.8; margin:0; padding-left:20px;">
-    <li>🫵 Wie viele von euch haben schon mit Angular gearbeitet? (kurze Handzeichen)</li>
-    <li>🧭 Welche Version von Angular habt ihr zuletzt genutzt? (kurze Umfrage)</li>
-    <li>🛠️ @if / @switch / @for Syntax, Signals? Defer? Standalone components? </li>
-  </ul>
+<!--
+- Begrüßung: "Hallo zusammen, wir machen heute einen interaktiven Workshop zu modernen Angular‑Features."
+  - Frage 1: "Wie viele von euch haben bereits mit Angular gearbeitet? Bitte kurz Handzeichen."
+  - Frage 2: "Welche Angular‑Version nutzt ihr zurzeit hauptsächlich?" (schnelle Umfrage, H
 -->
 
 ---
 layout: section
 class: center
 ---
+
 <div style="font-size:48px; font-weight:700; margin-bottom:8px;">Setup IDE / Workspace</div>
 
 <div style="height:18px"></div>
 <div style="height:18px"></div>
 <div style="height:18px"></div>
-
+Github Link:
 <a href="https://github.com/AndreiTomasBD/obds-java-angular.git" target="_blank" rel="noopener" style="font-size:20px;">https://github.com/AndreiTomasBD/obds-java-angular.git</a>
 
 <div style="height:10px"></div>
 
 <div style="font-size:14px; color:rgba(0,0,0,0.65);">Prerequisites: IntelliJ (or other IDE) · Node.js (>=20) · npm · Java 25 · Maven</div>
 
+<!--
+1) 00:00–00:15 — Begrüßung & Setup (15')
+     - Prüfen: Node, npm, Git, IDE geöffnet, Repo geklont / Branch bereit
+     - Hinweis: Falls jemand Probleme hat, kurz melden, wir helfen (pairing)
+-->
+
+---
+
+# The Demo App
+
+A full-stack **Todo App** — Spring Boot backend + Angular frontend.
+
+```
+obds-java-angular/
+├── src/                        ← Spring Boot (Java)
+│   └── main/java/org/orange/
+│       ├── todo/
+│       │   ├── Todo.java
+│       │   ├── TodoController.java
+│       │   └── TodoRepository.java
+│       └── config/EnableCorsConfig.java
+└── frontend/                   ← Angular (Standalone)
+    └── src/app/
+        ├── app.component.ts    ← BehaviorSubject + vm$
+        ├── app.component.html  ← *ngIf, *ngFor, ngSwitch
+        ├── todo.service.ts     ← HttpClient Observables
+        └── todo-stats.component.ts
+```
 
 ---
 layout: section
@@ -185,12 +205,31 @@ fetch('/api/todos')
 
 - If your Chrome has an AI panel/experimental features, paste a short prompt or use the Console to synthesize insights from the returned data
 
+<!--
+max 10-15 Minuten
+
+Open the Console in AI Assistance in Chrome
+write the following fetch 
+
+fetch('http://localhost:8080/api/todos')
+  .then(response => response.json())
+  .then(data => console.log('Todos API Data:', data))
+  .catch(error => console.error('Error fetching todos:', error));
+
+Or ask for a call which was made in the network tab
+
+allow pasting in console => to be able to execute statements 
+
+modify CSS 
+
+Move to the network tab, and ask AI about one request which was made
+-->
+
 ---
 
-<div style="font-size:48px; font-weight:700; margin-bottom:8px;"> 🏛️ The Classic Structural Directives (deprecated since Angular 20) </div>
-<div style="margin-bottom:20px"></div>
+<div style="font-size:20px; font-weight:700;"> 🏛️ The Classic Structural Directives (deprecated since Angular 20) </div>
+<div style="margin-bottom:10px"></div>
 Angular has always provided structural directives for template control flow.
-
 
 ```html
 <!-- Conditional rendering (with guest branch) -->
@@ -218,13 +257,17 @@ Angular has always provided structural directives for template control flow.
   <span *ngSwitchDefault>❓ Unknown</span>
 </ng-container>
 ```
+
+<!--
+03:00 Minuten
+
+Das alte Angular Syntax ist seit Angular 20 als deprecated markiert, kann sein dass zukünftig, die gelöscht, nicht mehr verwendet werden kann
+-->
+
 ---
 
-<div style="font-size:48px; font-weight:700; margin-bottom:8px;"> 🔄 @if Control Flow Syntax </div>
-
-`@if` — Built-in Conditional
-
-Replaces `*ngIf` / `ng-template #else`. No import needed!
+<div style="font-size:24px; font-weight:700; margin-bottom:0px;"> 🔄 @if Control Flow Syntax </div>
+`@if` — Built-in Conditional. Replaces `*ngIf` / `ng-template #else`. No import needed!
 
 ```html
 @if (isLoggedIn) {
@@ -237,11 +280,9 @@ Replaces `*ngIf` / `ng-template #else`. No import needed!
 ```
 <div class="mt-2 bg-yellow-50 rounded border border-yellow-200">
   ✅ No more <code>ng-template</code> boilerplate. Native <code>@else if</code> support.
-</div>
-<b>vs the classic way</b>
+</div><b>vs the classic way</b>
 
 ```html
-<div style="margin-bottom:20px"></div>
 <ng-container *ngIf="isLoggedIn; else guestOrLogin">
   <p>Welcome back!</p>
 </ng-container>
@@ -255,13 +296,22 @@ Replaces `*ngIf` / `ng-template #else`. No import needed!
 </ng-template>
 ```
 
+<!--
+01:00 Minute
+-->
+
 ---
 layout: section
 class: center
 ---
+
 <div style="font-size:48px; font-weight:700; margin-bottom:18px;"> 🧑‍💻 Exercise 1 — @if </div>
 
 <div style="font-size:18px; color:rgba(0,0,0,0.75); margin-bottom:12px;">Start from the <code>main</code> branch of the example application and implement the refactor: replace the classic <code>*ngIf</code> patterns with the new <code>@if</code> control-flow syntax in the template(s).</div>
+
+<!--
+05:00 Minuten
+-->
 
 ---
 
@@ -285,13 +335,22 @@ class: center
 </li>
 ```
 
+<!--
+1 Minute
+-->
+
 ---
 layout: section
 class: center
 ---
+
 <div style="font-size:48px; font-weight:700; margin-bottom:18px;"> 🧑‍💻 Exercise 2 - @for </div>
 
 <div style="font-size:18px; color:rgba(0,0,0,0.75); margin-bottom:12px;">Start from the <code>01_if_solution</code> branch of the example application and implement the refactor: replace the classic <code>*ngFor</code> patterns with the new <code>@for</code> control-flow syntax in the template(s).</div>
+
+<!--
+SET TIMER 5 Minute Exercise + Solution
+-->
 
 ---
 
@@ -324,13 +383,22 @@ class: center
 </ng-container>
 ```
 
+<!--
+1 Minute Presentation
+-->
+
 ---
 layout: section
 class: center
 ---
+
 <div style="font-size:48px; font-weight:700; margin-bottom:18px;"> 🧑‍💻 Exercise 3 — @switch </div>
 
 <div style="font-size:18px; color:rgba(0,0,0,0.75); margin-bottom:12px;">Start from the <code>02_for_solution</code> branch of the example application and implement the refactor: replace the classic <code>*ngSwitch</code> patterns with the new <code>@switch</code> control-flow syntax in the template(s).</div>
+
+<!--
+SET TIMER 5 Minute Exercise + Solution
+-->
 
 ---
 layout: section
@@ -347,9 +415,8 @@ class: center
 
 ---
 
-<div style="font-size:48px; font-weight:700; margin-bottom:8px;"> 🔁 RxJS — Observables </div>
-
-A short reminder of RxJS Observables and common operators used in Angular apps.
+<div style="font-size:40px; font-weight:700; margin-bottom:8px;"> 🔁 RxJS — Observables </div>
+A short recap of RxJS Observables and common operators used in Angular apps.
 
 ```typescript
 // service: returns an Observable from HttpClient
@@ -359,7 +426,6 @@ getAll(): Observable<Todo[]> {
       catchError(() => of([])) // simple error fallback
     );
 }
-
 // component: search example with operators and async usage
 searchResults$ = this.searchControl.valueChanges.pipe(
   debounceTime(300),
@@ -368,9 +434,7 @@ searchResults$ = this.searchControl.valueChanges.pipe(
   catchError(() => of([]))
 );
 ```
-
 Use the `async` pipe in templates to subscribe automatically:
-
 ```html
 <ul>
   <li *ngFor="let t of searchResults$ | async">{{ t.title }}</li>
@@ -378,6 +442,8 @@ Use the `async` pipe in templates to subscribe automatically:
 ```
 
 <!--
+5 Minuten Rx JS Observables
+
 Kurze Stichpunkte für die Präsentation:
 
 Ein Observable ist ein Kernkonzept aus RxJS und repräsentiert ein Pipe über die Zeit.
@@ -400,8 +466,7 @@ Aber ein einfaches Observable hat eine Einschränkung — es ist read only. Du k
 
 ---
 
-<div style="font-size:48px; font-weight:700; margin-bottom:8px;"> 🔁 RxJS — BehaviorSubject </div>
-
+<div style="font-size:40px; font-weight:700; margin-bottom:0px;"> 🔁 RxJS — BehaviorSubject </div>
 The classic approach to reactive local state in a component:
 
 ```typescript
@@ -416,13 +481,11 @@ export class TodoComponent implements OnInit, OnDestroy {
     todos: this.todos$$,
     loading: this.loading$$,
   });
-
   ngOnInit() {
     this.todoService.getAll()
       .pipe(takeUntil(this.destroy$))
       .subscribe(data => this.todos$$.next(data));
   }
-
   ngOnDestroy() {
     this.destroy$.next();
     this.destroy$.complete();
@@ -430,7 +493,13 @@ export class TodoComponent implements OnInit, OnDestroy {
 }
 ```
 
+<button v-on:click="$slidev.nav.go(22)" style="position:absolute; top:16px; right:24px; padding:6px 14px; background:#e2e8f0; border:none; border-radius:6px; cursor:pointer; font-size:13px;">
+  ← Slide Signals in a Component
+</button>
+
 <!--
+5 Minuten 
+
 Ein BehaviorSubject ist ein RxJS Subject, das immer den letzten Wert speichert und diesen Wert neuen Abonnenten sofort beim Abonnieren mitteilt. 
 
 Es ist nützlich, um Zustände darzustellen, die einen aktuellen Wert haben — wie Ladezustände, Listen oder Auswahl- und Filterzustände — und ermöglicht bei Bedarf einen synchronen Zugriff über .getValue().
@@ -441,8 +510,6 @@ Backend Kode: Welche BehaviorSubject are used?
 todos - inkludiert die Liste vom Backend
 filter - filtriert die Ergebnisse
 showStats - zeigt Statistiken oder ausblendet Statistiken
-
--
 -->
 
 ---
@@ -469,24 +536,28 @@ Consuming the ViewModel in the template with the `async` pipe:
 💡 <strong>One <code>async</code> pipe</strong> at the root → one subscription, automatic unsubscribe on destroy.
 </div>
 
+<!--
+5 Minuten mit den anderen Slide zusammen
+-->
+
 ---
 
-<div style="font-size:48px; font-weight:700; margin-bottom:80px;">🕵️ Zone.js (default change detection library)</div>
+<div style="font-size:40px; font-weight:700; margin-bottom:80px;">🕵️ Zone.js (default change detection library)</div>
 
-<v-clicks style="font-size: 28px">
+<v-clicks style="font-size: 20px">
 
 - **Third-party library**, core dependency since Angular 2
-- Works by **monkey-patching** browser APIs
 - Notifies Angular after every **async operation**
 - Triggers **change detection** on the entire component tree after every event
 - Adds approx. **~100kb** to the bundle
 - Extra CPU load on large apps, due to unnecessary checks on every component
- 
-- Alternative seit Angular 18: **Signals & Zoneless**, Zone.js is no longer needed
+- Alternative since Angular 18: **Signals & Zoneless**, Zone.js is no longer needed
 
 </v-clicks>
 
 <!--
+5 Minuten
+
 Zone.js ist eine externe Bibliothek, die seit Angular 2 als Kernabhängigkeit verwendet wird.
 Sie funktioniert, indem sie Browser-APIs wie setTimeout, HTTP-Aufrufe und Click-Events überwacht.
 Nach jeder asynchronen Operation benachrichtigt sie Angular, dass sich etwas geändert haben könnte.
@@ -502,6 +573,14 @@ class: center
 ---
 
 <div style="font-size:48px; font-weight:700; margin-bottom:18px;"> ⚡ Signals </div>
+
+<!--
+02:00
+
+Signals wurden in Angular 16, und als Stable vom 17, als einfachere und modernere Methode zur Zustandsverwaltung eingeführt — direkt in Angular integriert, ohne RxJS zu benötigen.
+
+Die Motivation dahinter war klar — RxJS und BehaviorSubject sind mächtig, aber sie bringen viel Boilerplate und Komplexität mit sich. Man muss Subscriptions verwalten, daran denken zu unsubscriben, und die Lernkurve ist für Einsteiger steil.
+-->
 
 ---
 
@@ -536,9 +615,7 @@ effect(() => {
 </div>
 
 <!--
-Signals wurden in Angular 16, stabil vom 17, als einfachere und modernere Methode zur Zustandsverwaltung eingeführt — direkt in Angular integriert, ohne RxJS zu benötigen.
-
-Die Motivation dahinter war klar — RxJS und BehaviorSubject sind mächtig, aber sie bringen viel Boilerplate und Komplexität mit sich. Man muss Subscriptions verwalten, daran denken zu unsubscriben, und die Lernkurve ist für Einsteiger steil.
+3 Minuten
 
 Ein Signal ist im Wesentlichen ein Wrapper um einen Wert, den Angular verfolgen kann. Wenn sich der Wert ändert, weiß Angular genau, welche Teile der UI davon abhängen, und aktualisiert nur diese — was die Change Detection deutlich effizienter macht.
 
@@ -554,6 +631,10 @@ Die sind nicht in jedem Fall einen Ersatz für RxJS, aber für lokal State Manag
 ---
 
 <div style="font-size:28px; font-weight:700; margin-bottom:18px;"> ⚡ Signals in a Component</div>
+
+<button v-on:click="$slidev.nav.go(17)" style="position:absolute; top:16px; right:24px; padding:6px 14px; background:#e2e8f0; border:none; border-radius:6px; cursor:pointer; font-size:13px;">
+  ← Slide RxJS BehaviorSubject
+</button>
 
 ```typescript
 export class TodoComponent implements OnInit {
@@ -583,6 +664,7 @@ export class TodoComponent implements OnInit {
 ```
 
 <!--
+Wir haben früher dasselbe Slide with Behavior Subject
 In diesem Beispiel sehen wir, wie Signals in einer echten Angular-Komponente eingesetzt werden.
 
 Wir haben drei einfache Signals:
@@ -608,11 +690,157 @@ Der Code ist deutlich einfacher zu lesen und zu verstehen.
 
 ---
 layout: section
+---
+
+# 🧩 `@defer` 
+## Lazy Loading Templates
+
+<!--
+3 Minuten
+
+@defer wurde in Angular 17 eingeführt — zusammen mit der neuen Control Flow Syntax
+wie @if und @for.
+
+Der Hauptzweck war, die initiale Ladezeit von Angular-Applikationen zu verbessern.
+Vor @defer musste man schwere Komponenten manuell lazy laden — zum Beispiel über
+lazy loaded Routes oder dynamische Imports. Das war umständlich und fehleranfällig.
+
+Der Zusammenhang mit Signals ist interessant:
+@defer und Signals verfolgen dasselbe Ziel — die Performance von Angular-Apps
+grundlegend zu verbessern.
+
+Signals optimieren die Change Detection — also wie Angular auf Zustandsänderungen reagiert.
+@defer optimiert das initiale Laden — also wie viel JavaScript der Browser
+beim ersten Aufruf der Seite herunterladen muss.
+
+Zusammen bilden sie einen wichtigen Teil der neuen Angular-Architektur:
+weniger JavaScript beim Start, schnellere Updates zur Laufzeit.
+-->
+
+---
+
+<div style="font-size:48px; font-weight:700; margin-bottom:18px;"> @defer — What Is It? </div>
+
+`@defer` allows **lazy loading a part of your template** — including the component's JS bundle — until a trigger condition is met.
+
+<div style="margin-bottom: 60px"></div>
+
+```html
+@defer (on viewport) {
+  <app-heavy-chart [data]="chartData" />
+} @placeholder {
+  <div class="skeleton"></div>
+} @loading (minimum 300ms) {
+  <div class="spinner">⏳ Loading chart...</div>
+} @error {
+  <div>❌ Failed to load chart.</div>
+}
+```
+
+<!--
+In diesem Beispiel sehen wir vier Blöcke:
+
+Der erste Block ist der Hauptblock — also der eigentliche Inhalt, der lazy geladen wird.
+Hier ist es eine schwere Chart-Komponente, inklusive ihres JavaScript-Bundles.
+Das bedeutet: der Code für diese Komponente wird gar nicht erst heruntergeladen,
+bis die Bedingung erfüllt ist.
+
+"on viewport" ist der Trigger — Angular wartet, bis das Element in den sichtbaren Bereich
+des Bildschirms gescrollt wird. Erst dann beginnt der Ladevorgang.
+Das ist besonders nützlich für Komponenten, die sich weiter unten auf der Seite befinden
+und vielleicht nie gesehen werden.
+
+@placeholder ist das, was der Benutzer sieht, bevor der Ladevorgang überhaupt beginnt.
+Also solange die Komponente noch nicht im Viewport ist. In diesem Fall ein Skeleton-Element —
+ein grauer Platzhalter, der die Form des Inhalts andeutet.
+
+@loading ist das, was während des Ladevorgangs angezeigt wird — also während Angular
+das JavaScript-Bundle herunterlädt und die Komponente initialisiert.
+Das "minimum 300ms" verhindert ein kurzes Aufblitzen des Spinners bei schnellen Verbindungen.
+
+@error wird angezeigt, wenn das Laden fehlschlägt — zum Beispiel bei einem Netzwerkfehler.
+
+Zusammengefasst: @defer verbessert die initiale Ladezeit der App, weil schwere Komponenten erst dann geladen werden, wenn der Benutzer sie tatsächlich braucht.
+-->
+
+---
+
+<div style="font-size:38px; font-weight:700; margin-bottom:14px;"> @defer — Triggers </div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start;">
+
+<table style="width:100%; border-collapse:collapse; font-size:15px;">
+  <thead>
+    <tr style="background:#1e1e2e; color:#cdd6f4;">
+      <th style="padding:8px 12px; text-align:left; border:1px solid #444;">Trigger</th>
+      <th style="padding:8px 12px; text-align:left; border:1px solid #444;">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding:8px 12px; border:1px solid #444;"><code>on idle</code></td>
+      <td style="padding:8px 12px; border:1px solid #444;">When the browser is idle (default)</td>
+    </tr>
+    <tr style="background:#ffffff10;">
+      <td style="padding:8px 12px; border:1px solid #444;"><code>on viewport</code></td>
+      <td style="padding:8px 12px; border:1px solid #444;">When the element enters the viewport</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 12px; border:1px solid #444;"><code>on immediate</code></td>
+      <td style="padding:8px 12px; border:1pxleton #444;">As soon as possible after render</td>
+    </tr>
+    <tr style="background:#ffffff10;">
+      <td style="padding:8px 12px; border:1px solid #444;"><code>on interaction</code></td>
+      <td style="padding:8px 12px; border:1px solid #444;">On click / focus</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 12px; border:1px solid #444;"><code>on hover</code></td>
+      <td style="padding:8px 12px; border:1px solid #444;">On mouse hover</td>
+    </tr>
+    <tr style="background:#ffffff10;">
+      <td style="padding:8px 12px; border:1px solid #444;"><code>on timer(2s)</code></td>
+      <td style="padding:8px 12px; border:1px solid #444;">After a fixed delay</td>
+    </tr>
+    <tr>
+      <td style="padding:8px 12px; border:1px solid #444;"><code>when condition</code></td>
+      <td style="padding:8px 12px; border:1px solid #444;">When a boolean expression becomes true (can be a signal)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div>
+  <div style="font-size:15px; margin-bottom:10px; opacity:0.9;">Example — load only when needed:</div>
+
+```html
+<!-- Load stats panel only 
+     when user clicks "Show Stats" -->
+@defer (when showStats) {
+  <app-todo-stats [todos]="todos" />
+} @loading (minimum 500ms) {
+  <p>⏳ Calculating statistics...</p>
+}
+```
+
+</div>
+</div>
+
+<!--
+3 Minuten
+-->
+
+---
+layout: section
 class: center
 ---
-<div style="font-size:48px; font-weight:700; margin-bottom:18px;"> 🧑‍💻 Exercise 4 — Signals </div>
 
-<div style="font-size:18px; color:rgba(0,0,0,0.75); margin-bottom:12px;">Start from the <code>03_switch_solution</code> branch of the example application and try to implement usage of Signals instead of BehaviorSubject.</div>
+<div style="font-size:48px; font-weight:700; margin-bottom:18px;"> 🧑‍💻 Exercise 4 — Signals & Defer </div>
+
+<div style="">Familiarize & exercise on Angular Playground with <a href="https://angular.dev/tutorials/signals">Angular Signals</a> and <a href="https://angular.dev/tutorials/deferrable-views">@defer</a> </div>
+<div style="font-size:18px; color:rgba(0,0,0,0.75); margin-bottom:12px;">If you fill already familiar, start from the <code>03_switch_solution</code> branch of the example application and try to implement usage of Signals instead of BehaviorSubject. Use @defer to load app-todo-stats, only when user clicks on the button </div>
+
+<!--
+20-25 Minuten Exercises
+-->
 
 ---
 
@@ -666,110 +894,9 @@ class: center
   </tbody>
 </table>
 
----
-
-# `@for` — Built-in Loop
-
-Replaces `*ngFor`. `track` is now **mandatory** (was optional in `trackBy`).
-
-```html
-@for (todo of todos; track todo.id) {
-  <li>{{ todo.title }}</li>
-} @empty {
-  <li>No items found.</li>
-}
-```
-
-**vs the classic way:**
-```html
-<li *ngFor="let todo of todos; trackBy: trackById">
-  {{ todo.title }}
-</li>
-<p *ngIf="todos.length === 0">No items found.</p>
-```
-
-<div class="mt-4 p-3 bg-yellow-50 rounded border border-yellow-200">
-✅ <code>@empty</code> block is built-in — no extra <code>*ngIf</code> needed for empty state.
-</div>
-
----
-
-# `@switch` — Built-in Switch
-
-Replaces `[ngSwitch]` / `*ngSwitchCase` / `*ngSwitchDefault`.
-
-```html
-@switch (todo.priority) {
-  @case ('high') {
-    <span class="badge red">🔴 High</span>
-  }
-  @case ('medium') {
-    <span class="badge yellow">🟡 Medium</span>
-  }
-  @case ('low') {
-    <span class="badge green">🟢 Low</span>
-  }
-  @default {
-    <span class="badge">— None</span>
-  }
-}
-```
-
-**vs the classic way:**
-```html
-<ng-container [ngSwitch]="todo.priority">
-  <span *ngSwitchCase="'high'">🔴 High</span>
-  <span *ngSwitchCase="'medium'">🟡 Medium</span>
-  <span *ngSwitchDefault>— None</span>
-</ng-container>
-```
-
----
-layout: section
----
-
-# 🧩 `@defer` — Lazy Loading in Templates
-
----
-
-# `@defer` — What Is It?
-
-`@defer` allows **lazy loading a part of your template** — including the component's JS bundle — until a trigger condition is met.
-
-```html
-@defer (on viewport) {
-  <app-heavy-chart [data]="chartData" />
-} @placeholder {
-  <div class="skeleton"></div>
-} @loading (minimum 300ms) {
-  <div class="spinner">⏳ Loading chart...</div>
-} @error {
-  <div>❌ Failed to load chart.</div>
-}
-```
-
----
-
-# `@defer` Triggers
-
-| Trigger | Description |
-|---|---|
-| `on idle` | When the browser is idle (default) |
-| `on viewport` | When the element enters the viewport |
-| `on immediate` | As soon as possible after render |
-| `on interaction` | On click / focus |
-| `on hover` | On mouse hover |
-| `on timer(2s)` | After a fixed delay |
-| `when condition` | When a boolean expression becomes true |
-
-```html
-<!-- Load stats panel only when user clicks "Show Stats" -->
-@defer (when showStats) {
-  <app-todo-stats [todos]="todos" />
-} @loading (minimum 500ms) {
-  <p>⏳ Calculating statistics...</p>
-}
-```
+<!--
+3 Minuten
+-->
 
 ---
 layout: section
@@ -827,105 +954,17 @@ No more `AppModule`! Providers are registered directly.
 layout: section
 ---
 
-# 🔬 Live Demo — Todo App
-
----
-
-# The Demo App
-
-A full-stack **Todo App** — Spring Boot backend + Angular frontend.
-
-```
-obds-java-angular/
-├── src/                        ← Spring Boot (Java)
-│   └── main/java/org/orange/
-│       ├── todo/
-│       │   ├── Todo.java
-│       │   ├── TodoController.java
-│       │   └── TodoRepository.java
-│       └── config/EnableCorsConfig.java
-└── frontend/                   ← Angular (Standalone)
-    └── src/app/
-        ├── app.component.ts    ← BehaviorSubject + vm$
-        ├── app.component.html  ← *ngIf, *ngFor, ngSwitch
-        ├── todo.service.ts     ← HttpClient Observables
-        └── todo-stats.component.ts
-```
-
----
-
-# Demo — State Management with BehaviorSubject
-
-```typescript
-// State — BehaviorSubjects
-private todos$$   = new BehaviorSubject<Todo[]>([]);
-private filter$$  = new BehaviorSubject<'all'|'active'|'completed'>('all');
-private loading$$ = new BehaviorSubject<boolean>(false);
-private error$$   = new BehaviorSubject<string>('');
-
-// ViewModel — one combined observable for the template
-vm$ = combineLatest({
-  todos:    this.todos$$,
-  filter:   this.filter$$,
-  loading:  this.loading$$,
-  error:    this.error$$,
-  active:   this.todos$$.pipe(map(t => t.filter(x => !x.completed))),
-  completed:this.todos$$.pipe(map(t => t.filter(x => x.completed))),
-  filtered: combineLatest([this.todos$$, this.filter$$]).pipe(
-    map(([todos, f]) => f === 'active'    ? todos.filter(t => !t.completed)
-                      : f === 'completed' ? todos.filter(t => t.completed)
-                      : todos)
-  )
-});
-```
-
----
-
-# Demo — Template (Classic Angular)
-
-```html
-<ng-container *ngIf="vm$ | async as vm">
-
-  <!-- Loading / empty / list -->
-  <ng-container *ngIf="vm.loading; else notLoading">
-    <div class="loading">Loading tasks...</div>
-  </ng-container>
-
-  <ng-template #notLoading>
-    <ul class="todo-list">
-      <li *ngFor="let todo of vm.filtered"
-          class="todo-item"
-          [class.completed]="todo.completed">
-
-        <ng-container [ngSwitch]="todo.priority">
-          <span *ngSwitchCase="'high'"   class="badge red">🔴 High</span>
-          <span *ngSwitchCase="'medium'" class="badge yellow">🟡 Medium</span>
-          <span *ngSwitchCase="'low'"    class="badge green">🟢 Low</span>
-          <span *ngSwitchDefault         class="badge">— None</span>
-        </ng-container>
-
-      </li>
-    </ul>
-  </ng-template>
-
-</ng-container>
-```
-
----
-layout: section
----
-
 # 🔮 What's Next in Angular?
 
 ---
 
-# Angular Roadmap — 2025 / 2026
+<div style="font-size:48px; font-weight:700; margin-bottom:18px;"> Angular Roadmap — 2026 - 202x </div>
 
 <v-clicks>
 
-- ✅ **Signals** — stable since v17, `LinkedSignal` & `resource()` in v19
 - ✅ **New Control Flow** (`@if`, `@for`, `@switch`, `@defer`) — stable v17
-- ✅ **Standalone** by default — since v17
+- ✅ **Signals** — stable since v17, `LinkedSignal` & `resource()` in v19
+- ✅ **Standalone Components** by default — since v17
 - ✅ **Signal-based Inputs / Outputs** — `input()`, `output()`, `model()` — v17+
 - 🔄 **Signal-based Components** — `OnPush` by default, no Zone.js
 - 🔄 **Zoneless Angular** — experimental, opt-in via `provideExperimentalZonelessChangeDetection()`
@@ -1026,12 +1065,21 @@ layout: end
 
 <div class="text-center mt-8">
 
-**Repo:** `obds-java-angular`
 
-**Stack:** Spring Boot 3 · Angular 18 · RxJS · Standalone
+**Ressources:**
+Repo: obds-java-angular
 
-<div class="mt-6 text-gray-400">
-  Java Meetings · June 2026
+Documentation: https://angular.dev/docs
+
+Tutorials: https://angular.dev/tutorials
+
+Angular Playground: https://angular.dev/playground
+
+AI in Angular: https://angular.dev/ai
+
+
+<div class="mt-10 text-gray-400">
+  Andrei Tomas · Java Practice Meetings · June 2026
 </div>
 
 </div>
