@@ -90,12 +90,7 @@ notes: |
 Hallo zusammen,
 
   Willkommen zur heutigen Hands-On Angular Session über ein paar Angular‑Features.
-
-- Begrüßung: "Hallo zusammen, wir machen heute einen interaktiven Workshop zu modernen Angular‑Features."
-  - Frage 1: "Wie viele von euch haben bereits mit Angular gearbeitet? Bitte kurz Handzeichen."
-  - Frage 2: "Welche Angular‑Version nutzt ihr zurzeit hauptsächlich?" (schnelle Umfrage, Hands‑Up)
-  - Frage 3; "Welche ist die neueste Angular‑Version, die ihr kennt? Gibt es schon Features, die ihr ausprobiert habt?" (kurze Diskussion)
-  - 
+   
   - Kontext: Angular entwickelt sich weiter, und mit den neuen Versionen kommen spannende Features, die die Art und Weise, wie wir Angular‑Apps schreiben, verändern können.
 Heute schauen wir uns einige davon an — von neuen Template‑Syntaxen bis zu reaktiven State‑Management‑Optionen.
   - Ziel: Am Ende sollt ihr ein gutes Verständnis dafür haben, was diese neuen Features sind, wie sie sich von den klassischen Ansätzen unterscheiden, und wann ihr sie in euren Projekten einsetzen könnt.
@@ -136,8 +131,10 @@ class: text-left
 
 <!--
 - Begrüßung: "Hallo zusammen, wir machen heute einen interaktiven Workshop zu modernen Angular‑Features."
-  - Frage 1: "Wie viele von euch haben bereits mit Angular gearbeitet? Bitte kurz Handzeichen."
-  - Frage 2: "Welche Angular‑Version nutzt ihr zurzeit hauptsächlich?" (schnelle Umfrage, H
+ 
+- Frage 1: "Wie viele von euch haben bereits mit Angular gearbeitet? Bitte kurz Handzeichen."
+  - Frage 2: "Welche Angular‑Version nutzt ihr zurzeit hauptsächlich?" (schnelle Umfrage, Hands‑Up)
+  - Frage 3; "Welche ist die neueste Angular‑Version, die ihr kennt? Gibt es schon Features, die ihr ausprobiert habt?" (kurze Diskussion)
 -->
 
 ---
@@ -208,6 +205,10 @@ fetch('/api/todos')
 <!--
 max 10-15 Minuten
 
+- CSS Examples
+- Network Tab Example
+- Performance maybe?
+
 Open the Console in AI Assistance in Chrome
 write the following fetch 
 
@@ -261,7 +262,13 @@ Angular has always provided structural directives for template control flow.
 <!--
 03:00 Minuten
 
-Das alte Angular Syntax ist seit Angular 20 als deprecated markiert, kann sein dass zukünftig, die gelöscht, nicht mehr verwendet werden kann
+Das "alte" Angular Classic Structural Directives sind seit Angular 20 als deprecated markiert, kann sein dass zukünftig, die gelöscht, nicht mehr verwendet werden kann
+
+trackBy war Optional in ältere Versionen, aber als Optimierung gedacht, kennt jemand für was? 
+
+By default, *ngFor tracks items by object reference. When you replace the array (e.g. after an API call), Angular sees all references as new and destroys + recreates every DOM element, even if the data looks identical.
+
+Now Angular compares by item.id instead of object reference. Only items whose ID is new or gone get added/removed from the DOM — everything else is reused.
 -->
 
 ---
@@ -298,6 +305,8 @@ Das alte Angular Syntax ist seit Angular 20 als deprecated markiert, kann sein d
 
 <!--
 01:00 Minute
+
+Kode ein bisschen lesbarer, mehr rein Java, weniger als HTML Tags spezifisch, ein Mix vom Javascript Syntax und HTML (aber vielleicht dass ist was Angular will) - meistens sind Java Entwickler
 -->
 
 ---
@@ -337,6 +346,8 @@ class: center
 
 <!--
 1 Minute
+
+on track you can write an attribute, which identifies your row unique
 -->
 
 ---
