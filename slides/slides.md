@@ -421,8 +421,9 @@ class: center
 layout: section
 class: center
 ---
+
 <div style="font-size:48px; font-weight:700; margin-bottom:18px;"> 🤖 No, no... AI is here for me </div>
-<div style="font-size:20px; font-weight:200; margin-bottom:18px;"> (or Angular directly: ng generate @angular/core:control-flow :) ) </div>
+<div style="font-size:20px; font-weight:200; margin-bottom:18px;"> (or Angular directly: npx -p @angular/cli@^22 ng generate @angular/core:control-flow :) ) </div>
 
 ---
 
@@ -454,8 +455,6 @@ Use the `async` pipe in templates to subscribe automatically:
 
 <!--
 5 Minuten Rx JS Observables
-
-Kurze Stichpunkte für die Präsentation:
 
 Ein Observable ist ein Kernkonzept aus RxJS und repräsentiert ein Pipe über die Zeit.
 Stell es euch wie ein Rohr vor — Daten fließen hindurch, und ihr könnt es abonnieren, um auf jeden neuen Wert zu reagieren, sobald er eintrifft. 
@@ -717,8 +716,7 @@ Vor @defer musste man schwere Komponenten manuell lazy laden — zum Beispiel ü
 lazy loaded Routes oder dynamische Imports. Das war umständlich und fehleranfällig.
 
 Der Zusammenhang mit Signals ist interessant:
-@defer und Signals verfolgen dasselbe Ziel — die Performance von Angular-Apps
-grundlegend zu verbessern.
+@defer und Signals verfolgen dasselbe Ziel — die Performance von Angular-Apps grundlegend zu verbessern.
 
 Signals optimieren die Change Detection — also wie Angular auf Zustandsänderungen reagiert.
 @defer optimiert das initiale Laden — also wie viel JavaScript der Browser
@@ -846,7 +844,7 @@ class: center
 
 <div style="font-size:48px; font-weight:700; margin-bottom:18px;"> 🧑‍💻 Exercise 4 — Signals & Defer </div>
 
-<div style="">Familiarize & exercise on Angular Playground with <a href="https://angular.dev/tutorials/signals">Angular Signals</a> and <a href="https://angular.dev/tutorials/deferrable-views">@defer</a> </div>
+<div style="">Familiarize & exercise on Angular Playground with <a href="https://angular.dev/tutorials/signals">Angular Signals (until exercise 3-deriving-state-with-linked-signals reicht)</a> and <a href="https://angular.dev/tutorials/deferrable-views">@defer</a> </div>
 <div style="font-size:18px; color:rgba(0,0,0,0.75); margin-bottom:12px;">If you fill already familiar, start from the <code>03_switch_solution</code> branch of the example application and try to implement usage of Signals instead of BehaviorSubject. Use @defer to load app-todo-stats, only when user clicks on the button </div>
 
 <!--
@@ -942,15 +940,26 @@ export class TodoComponent {}
 
 ---
 
-# Bootstrapping Without NgModule
-
+# Bootstrapping Without NgModule / AppModule
+##### Before
+```typescript
+// app.module.ts
+@NgModule({
+  declarations: [AppComponent],
+  imports: [BrowserModule, HttpClientModule, RouterModule.forRoot(routes)],
+  bootstrap: [AppComponent]
+})
+export class AppModule {}
+// main.ts
+platformBrowserDynamic().bootstrapModule(AppModule);
+```
+##### After, since Angular 14+ - No more `AppModule`! Providers are registered directly.
 ```typescript
 // main.ts
 import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app/app.component';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
-
 bootstrapApplication(AppComponent, {
   providers: [
     provideHttpClient(),
@@ -959,95 +968,13 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
-No more `AppModule`! Providers are registered directly.
+<!--
+Statt einem zentralen Modul rufen wir einfach bootstrapApplication() direkt mit der Root-Komponente auf. 
 
----
-layout: section
----
+Provider wie HttpClient oder der Router werden direkt als Array mitgegeben – kein AppModule, kein NgModule, keine Boilerplate mehr.
 
-# 🔮 What's Next in Angular?
-
----
-
-<div style="font-size:48px; font-weight:700; margin-bottom:18px;"> Angular Roadmap — 2026 - 202x </div>
-
-<v-clicks>
-
-- ✅ **New Control Flow** (`@if`, `@for`, `@switch`, `@defer`) — stable v17
-- ✅ **Signals** — stable since v17, `LinkedSignal` & `resource()` in v19
-- ✅ **Standalone Components** by default — since v17
-- ✅ **Signal-based Inputs / Outputs** — `input()`, `output()`, `model()` — v17+
-- 🔄 **Signal-based Components** — `OnPush` by default, no Zone.js
-- 🔄 **Zoneless Angular** — experimental, opt-in via `provideExperimentalZonelessChangeDetection()`
-- 🔄 **`@let` template variables** — declare local variables in templates
-- 🔄 **Incremental Hydration** — server-side rendering improvements with `@defer`
-- 🔮 **Full Signal-based reactivity** — the long-term vision
-
-</v-clicks>
-
----
-
-# Signal Inputs / Outputs (v17+)
-
-```typescript
-@Component({ selector: 'app-todo-stats', standalone: true })
-export class TodoStatsComponent {
-  // Signal input — replaces @Input()
-  todos = input<Todo[]>([]);
-
-  // Computed from input signal
-  total     = computed(() => this.todos().length);
-  completed = computed(() => this.todos().filter(t => t.completed).length);
-  active    = computed(() => this.total() - this.completed());
-
-  // Signal output — replaces @Output() EventEmitter
-  todoDeleted = output<number>();
-
-  delete(id: number) {
-    this.todoDeleted.emit(id);
-  }
-}
-```
-
----
-
-# `@let` — Template Variables (v18+)
-
-No more awkward `*ngIf="x as y"` just to create a local variable:
-
-```html
-@let user = currentUser$ | async;
-@let fullName = user.firstName + ' ' + user.lastName;
-@let isAdmin = user.roles.includes('ADMIN');
-
-<h1>Hello, {{ fullName }}!</h1>
-
-@if (isAdmin) {
-  <app-admin-panel />
-}
-```
-
----
-
-# Zoneless Angular (Experimental)
-
-```typescript
-// main.ts
-bootstrapApplication(AppComponent, {
-  providers: [
-    provideExperimentalZonelessChangeDetection(), // 👈
-    provideHttpClient(),
-  ]
-});
-```
-
-With **Signals**, Angular can now track exactly which components need updating — **no Zone.js needed**.
-
-Benefits:
-- ⚡ Faster change detection
-- 📦 Smaller bundle (no `zone.js`)
-- 🔍 More predictable behaviour
-- ✅ Better compatibility with native browser APIs
+Früher hätte man ein "Mittelman" AppModule app.module.ts + main.ts und viel mehr boilerplate Code
+-->
 
 ---
 layout: center
